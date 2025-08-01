@@ -1,0 +1,35 @@
+name = "ai-chat-api"
+main = "src/index.js"
+compatibility_date = "2024-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[env.production]
+name = "ai-chat-api-prod"
+
+[env.staging]
+name = "ai-chat-api-staging"
+
+[[env.production.kv_namespaces]]
+binding = "CHAT_HISTORY"
+id = "f8ac4c0fb55b4b2b9d2fab9f9869c70f"
+
+[[env.staging.kv_namespaces]]
+binding = "CHAT_HISTORY"
+id = "f8ac4c0fb55b4b2b9d2fab9f9869c70f"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+MAX_TOKENS = "4096"
+MODEL = "gemini-2.0-flash-exp"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+MAX_TOKENS = "4096"
+MODEL = "gemini-2.0-flash-exp"    
+
+
+
+ 
